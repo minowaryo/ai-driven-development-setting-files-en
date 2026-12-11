@@ -11,12 +11,13 @@ Generate an HTML mockup for the UC number specified as an argument and save it t
 - `docs/product/requirements.md`
 - `docs/product/use-cases.md`
 - `docs/product/ui-guidelines.md`
+- `.claude/rules/16-ui-design.md`
 - `docs/product/mockups/README.md`
 
 ## Steps
 
 1. Read `requirements.md` and `use-cases.md` to understand the requirements and business context for the specified UC number
-2. Check the color, layout, and component guidelines in `ui-guidelines.md`
+2. Follow `.claude/rules/16-ui-design.md` and the Design System in `ui-guidelines.md` — a mock uses the same look as the app, so what is reviewed is what gets built
 3. Generate a static HTML mockup that includes:
    - Page title and header (including navigation)
    - Main content for the target UC (structure appropriate to the screen type: list / form / detail, etc.)

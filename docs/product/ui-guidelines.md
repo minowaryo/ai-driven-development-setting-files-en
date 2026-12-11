@@ -2,78 +2,60 @@
 
 > This file defines the project-specific UI/design specifications.
 > AI must always refer to this file when generating mockups or implementing the frontend.
+> Product words, color meanings and other UX specifics of the project go in their own sections above
+> "Design System" as the product needs them; the generic UI / UX rules are `.claude/rules/16-ui-design.md`.
 
 ---
 
-## Color Palette
+## Design System
 
-| Usage | Color Code | Notes |
-|---|---|---|
-| Primary | `#[COLOR]` | Main actions and buttons |
-| Secondary | `#[COLOR]` | Secondary actions |
-| Danger | `#[COLOR]` | Deletion and errors |
-| Warning | `#[COLOR]` | Caution and warnings |
-| Success | `#[COLOR]` | Success and completion |
-| Background | `#[COLOR]` | Page background |
-| Surface | `#[COLOR]` | Card and panel background |
-| Text primary | `#[COLOR]` | Body text |
-| Text secondary | `#[COLOR]` | Supplementary text |
+How screens are built so they look like one product. The working order, the UX list and the check
+before reporting are in `.claude/rules/16-ui-design.md`. Fill this section in when the first screen
+is approved on screen, and add a new pattern or shared component here in the same commit that
+introduces it.
 
----
+### Reference Screens
 
-## Typography
+| Screen type | Copy from |
+|---|---|
+| List with filters and paging | `[path]` |
+| Detail page | `[path]` |
+| Form | `[path]` |
 
-| Usage | Font | Size | Weight |
-|---|---|---|---|
-| Heading H1 | [FONT] | [SIZE] | Bold |
-| Heading H2 | [FONT] | [SIZE] | SemiBold |
-| Body | [FONT] | [SIZE] | Regular |
-| Label | [FONT] | [SIZE] | Medium |
-| Caption | [FONT] | [SIZE] | Regular |
+### Tokens
 
----
+- **Color**: semantic tokens only — `[e.g. background / foreground / muted / border / primary / destructive]`. Not allowed: `[e.g. hex values, raw palette shades]`.
+- **Color meanings** (color carries meaning only, always with an icon or word):
 
-## Layout Principles
+  | Meaning | Hue |
+  |---|---|
+  | Success / done | `[e.g. green]` |
+  | Needs attention | `[e.g. amber]` |
+  | Error / destructive | `[e.g. red]` |
 
-- **Grid**: [e.g. 12-column / 8px base grid]
-- **Breakpoints**:
-  - Mobile: `< 768px`
-  - Tablet: `768px–1024px`
-  - Desktop: `> 1024px`
-- **Container max width**: `[e.g. 1280px]`
-- **Standard spacing**: `[e.g. 16px / 24px / 32px]`
+- **Type**: page title `[classes]` · section title `[classes]` · body `[classes]` · secondary `[classes]` · font `[FONT]`
+- **Space and shape**: page padding `[e.g. 16px]` · between blocks `[e.g. 16px]` · radius `[e.g. 8px]`
+- **Layout**: breakpoints Mobile `< 768px`, Tablet `768px–1024px`, Desktop `> 1024px`; container max width `[e.g. 1280px]`
+- **Icons**: library `[e.g. Heroicons / Lucide]`; sizes `[e.g. 16px inline / 20px button]`
+- **Feedback after a save**: `[e.g. toast / the page shows the new state]`; paging `[e.g. 20 per page]`
 
----
+### Patterns
 
-## Component Guidelines
+| Pattern | Classes / markup |
+|---|---|
+| Page wrapper + title block | `[...]` |
+| Table (header, row, empty row) | `[...]` |
+| Filter bar | `[...]` |
+| Form field (label, input, help, error) | `[...]` |
+| Buttons (primary / secondary / destructive) | `[...]` |
+| Badge / state | `[...]` |
+| Empty block | `[...]` |
 
-### Buttons
-- Primary: Main action (maximum one per screen)
-- Secondary: Secondary actions
-- Danger: Delete and cancel (always require a confirmation dialog)
-- Ghost: Navigation-related
+### Shared Components
 
-### Modals
-- Use cases: confirmation dialogs and simple form inputs
-- Do not use modals for complex operations that require full-page transitions
-- Do not stack modals inside modals
-
-### Tables
-- Pagination: [e.g. 20 items per page]
-- Display an arrow icon on sortable columns
-- Always display a message for empty states (0 items)
-
-### Forms
-- Display validation errors inline, directly below the field
-- Mark required fields with an `*`
-- Communicate success / failure after submission via toast notifications
-
----
-
-## Icons
-
-- Library: [e.g. Heroicons / FontAwesome / Material Icons]
-- Size rules: [e.g. 16px (inline) / 20px (button) / 24px (navigation)]
+| Need | Component |
+|---|---|
+| `[e.g. status badge]` | `[path]` |
 
 ---
 

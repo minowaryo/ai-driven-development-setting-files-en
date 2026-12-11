@@ -15,6 +15,7 @@
 | New term added | `docs/ai-context/glossary.md` |
 | Change to do-not-touch areas | `docs/ai-context/do-not-touch.md` |
 | UI / design spec change | `docs/product/ui-guidelines.md` |
+| New shared UI component or visual pattern | `docs/product/ui-guidelines.md`, Design System section (same commit) |
 | Mockup added / updated | `docs/product/mockups/README.md` (update screen list) |
 | Mockup feedback incorporated into UC | `docs/product/use-cases.md` + `docs/product/mockups/README.md` |
 | Frontend screen / component added | `docs/ai-context/module-map.md` |

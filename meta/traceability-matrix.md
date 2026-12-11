@@ -17,6 +17,7 @@
 | `review-score.sh` | Scores the branch diff: review level + pre-merge tier | `/review` Step 0; `prepare-merge` step 2 | Each `/review` and each merge | ~1.1 s | ADR-0009; ADR-0015 | `meta/tests/review-score.test.sh` |
 | `domain-boundary-check.sh` | Flags Controllers that cross the Domain Boundary | `/review` Step 0; `prepare-merge` step 2; `/onboard-existing-codebase` (`--audit-all`) | Each `/review`, each merge, once at onboarding | ~0.4 s per branch; ~2.9 s per 54,000 lines with `--audit-all` | ADR-0010 (+ 2026-10-03 notes); ADR-0015 note | `meta/tests/domain-boundary-check.test.sh` |
 | `spec-lint.sh` | Structure check of requirements / use cases / mockups (EN and JP templates) | The AI, before Gate 1 / Gate 2 / the Gate 0-3 sign-off (`CLAUDE.md`, `AGENTS.md`, `SETUP.md` Steps 2 / 2B, `/onboard-existing-codebase`) | A few times per project | ~1 s | ADR-0018 | `meta/tests/spec-lint.test.sh` |
+| `ui-design-reminder.sh` | Adds a one-line pointer to `.claude/rules/16-ui-design.md` and `docs/product/ui-guidelines.md` when a prompt looks like UI / UX work; prints nothing otherwise, never blocks | UserPromptSubmit hook in `.claude/settings.json` | Every prompt, in every session | Bash builtins only (bash startup plus a few ms); ~60 tokens when it fires | `PLAN.md` "UI / UX standard" (2026-11-18), ported from `common-data-model` | `meta/tests/ui-design-reminder.test.sh` |
 
 Costs: Windows Git Bash, measured 2026-10-05. None of these scripts calls an AI model, so
 none costs tokens except the lines it prints.
@@ -35,3 +36,4 @@ JP = `ai-driven-development-setting-files`, Company = `ai-driven-development-set
 | `review-score.sh` | `550a640` | `3b0216a` | Identical | Identical |
 | `domain-boundary-check.sh` | `37457db` | `a5c2029` | Identical | Identical |
 | `spec-lint.sh` | `434adb7` | `eceb033` | Identical | Identical |
+| `ui-design-reminder.sh` | (this change) | (this change) | Not ported | Identical (ported 2026-11-18) |
