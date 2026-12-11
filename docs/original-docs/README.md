@@ -29,7 +29,7 @@ This directory is for primary source materials brought in by humans.
 
 | File Name | Content | Date Added |
 |---|---|---|
-| *(add entries here)* | | |
+| `loop_engineering_design_memo.txt` | Loop Engineering design memo (Japanese): from a spec-driven / TDD harness to an autonomous agent loop | 2026-10-01 |
 
 ## Operation Rules
 
