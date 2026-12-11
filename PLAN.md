@@ -2,6 +2,29 @@
 
 > Keep under 300 lines (`.claude/rules/60-docs.md`). Archived: 2026-08-03 – 2026-10-03 (Loop Stage 1) → `meta/history/plan-archive.md` (2026-09-30, 2026-10-03, 2026-10-06, 2026-10-09, 2026-10-24).
 
+## UI / UX standard, from `common-data-model` (2026-11-18)
+
+### Decision
+
+- Source: `common-data-model`, where screens built one session at a time drifted apart (user,
+  2026-11-18: "port it to the templates; short rule, light loading, works for both UI and UX").
+- `.claude/rules/16-ui-design.md` (new, ~50 lines, identical in EN / company / common-data-model):
+  order of work (reuse → copy the reference screen → new pattern as a component), UX list,
+  visual rules, check before reporting. Loads only with UI files (`paths`).
+- Project values move to `docs/product/ui-guidelines.md` "Design System" (reference screens,
+  tokens, patterns, shared components; placeholders here), replacing the empty palette /
+  typography / layout / component / icon tables; their generic lines went into the rule.
+- `.claude/hooks/ui-design-reminder.sh` (new, UserPromptSubmit, bash builtins): on a UI / UX
+  prompt adds a one-line pointer to both files; silent otherwise; never blocks. Test
+  `meta/tests/ui-design-reminder.test.sh` (10 cases); matrix and inventory rows added.
+- References: `CLAUDE.md`, `AGENTS.md`, `15-frontend.md`, `60-docs.md`, `tdd-implementer`,
+  `/generate-mock`, `README.md`. JP: not ported. Company: same change, its own worktree.
+
+### Status
+
+EN: committed and merged into `main` (2026-12-11; all `meta/tests` pass, 262 cases).
+Company: the same change in its own worktree — not handled in this merge.
+
 ## Frontend unit tests and a parallel-session stop in `/tdd`, from `ihs-tech-uplift` Batch U (2026-10-24)
 
 ### Decision

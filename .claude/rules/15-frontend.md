@@ -7,6 +7,8 @@
 > If a project selects a different stack (Blade / Livewire / React / etc.), rewrite
 > this file's own content for that stack (do not rename the file or change its path).
 
+> **Look and UX**: `.claude/rules/16-ui-design.md` (loads with UI files). This file covers code structure only.
+
 ## Assumed Versions
 
 - **Vue**: 3.3 or later (`useTemplateRef` requires 3.5+, so default to `ref`; `useTemplateRef` is also fine on 3.5+ environments)

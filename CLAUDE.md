@@ -32,7 +32,7 @@ at project kickoff — it is not part of the steady-state per-session reading li
 | Creating / updating requirements.md or use-cases.md | `docs/original-docs/` (primary sources) + `docs/product/requirements.md`; for ambiguous points, `.claude/skills/grill-me/SKILL.md` (one-question-at-a-time interview, Trial); before asking for approval, run `bash .claude/hooks/spec-lint.sh` (`--requirements` before Gate 1) |
 | Requirements / UC reference | `docs/product/requirements.md` + `docs/product/use-cases.md` |
 | Code implementation (feature development) | `docs/product/use-cases.md` + `docs/architecture/data-model.md` + `docs/product/mockups/` |
-| UI implementation / mock-based development | `docs/product/ui-guidelines.md` + `docs/product/mockups/` |
+| UI implementation / mock-based development | `.claude/rules/16-ui-design.md` (UI / UX standard; loads with UI files) + `docs/product/ui-guidelines.md` (design system, product words) + `docs/product/mockups/` |
 | Frontend component changes | `.claude/rules/15-frontend.md` (implementation rules for the selected frontend stack — see `meta/adr/ADR-0005-frontend-stack.md`) |
 | Changing what the AI may do without asking, or an approval / stop point | `docs/development/ai-authority.md` |
 | Auth / authorization changes | `docs/architecture/authz-authn.md` + `docs/product/org-permission-philosophy.md` (business-side permission philosophy) |
@@ -69,6 +69,7 @@ See `.claude/rules/` for detailed rules:
 - `.claude/rules/00-global.md` - Global policy, development flow, quality gates
 - `.claude/rules/10-laravel.md` - Laravel-specific rules
 - `.claude/rules/15-frontend.md` - Frontend-specific rules (content is rewritten per project based on the selection in `meta/adr/ADR-0005-frontend-stack.md`; default content is Vue.js + Inertia.js)
+- `.claude/rules/16-ui-design.md` - UI / UX standard (loaded only when UI files are touched; project values in `docs/product/ui-guidelines.md`)
 - `.claude/rules/20-mysql.md` - MySQL-specific rules
 - `.claude/rules/30-testing.md` - Test strategy (Feature/Unit, TDD)
 - `.claude/rules/40-security.md` - Security

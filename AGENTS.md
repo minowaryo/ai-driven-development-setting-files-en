@@ -19,7 +19,7 @@ Laravel + MySQL web application
 | Creating / updating requirements.md or use-cases.md | `docs/original-docs/` (source materials) + `docs/product/requirements.md`; before asking for approval, run `bash .claude/hooks/spec-lint.sh` (`--requirements` before Gate 1) |
 | Requirements / UC reference | `docs/product/requirements.md` + `docs/product/use-cases.md` |
 | Code implementation | `docs/product/use-cases.md` + `docs/architecture/data-model.md` + `docs/product/mockups/` |
-| UI implementation / mock-based dev | `docs/product/ui-guidelines.md` + `docs/product/mockups/` |
+| UI implementation / mock-based dev | `.claude/rules/16-ui-design.md` (UI / UX standard; read it by hand — not loaded automatically here) + `docs/product/ui-guidelines.md` + `docs/product/mockups/` |
 | Frontend changes | `.claude/rules/15-frontend.md` (rules for whichever stack was selected via `meta/adr/ADR-0005-frontend-stack.md`) |
 | Changing what the AI may do without asking | `docs/development/ai-authority.md` |
 | Auth changes | `docs/architecture/authz-authn.md` |

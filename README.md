@@ -40,6 +40,7 @@ Template's Own Layer        → meta/adr/ (outside the project's own decision-ma
 │   │   ├── 00-global.md               # Global policy, development flow, quality gates
 │   │   ├── 10-laravel.md              # Laravel-specific rules
 │   │   ├── 15-frontend.md             # Frontend-specific rules (content depends on the ADR-0005 selection; default is Vue.js + Inertia.js)
+│   │   ├── 16-ui-design.md            # UI / UX standard, loaded only with UI files (project values: docs/product/ui-guidelines.md)
 │   │   ├── 20-mysql.md                # MySQL-specific rules
 │   │   ├── 30-testing.md              # Test strategy (Feature/Unit, TDD)
 │   │   ├── 40-security.md             # Security rules
@@ -71,8 +72,9 @@ Template's Own Layer        → meta/adr/ (outside the project's own decision-ma
 │   │   ├── fixture-literal-check.sh   # /tdd: after Green, finds application code comparing against a value only the approved tests contain (ADR-0017)
 │   │   ├── review-score.sh            # Scores the branch diff: review level (/review Step 0) + pre-merge tier (prepare-merge)
 │   │   ├── spec-lint.sh               # Structure check of requirements / use cases / mockups, run before Gate 1 / Gate 2
-│   │   └── tdd-snapshot.sh            # /tdd: saves tests/ + docs/product/ at Gate 4 approval, compares after Green and lists blocked attempts from the log (ADR-0016); after Green, stops on risky application changes (S7)
-│   └── settings.json                  # Project permissions (git push asks, force push denied — docs/development/git-workflow.md §4), the agent-guard hook, /code-review human-only
+│   │   ├── tdd-snapshot.sh            # /tdd: saves tests/ + docs/product/ at Gate 4 approval, compares after Green and lists blocked attempts from the log (ADR-0016); after Green, stops on risky application changes (S7)
+│   │   └── ui-design-reminder.sh      # UserPromptSubmit hook: on a UI / UX prompt, adds a one-line pointer to 16-ui-design.md and ui-guidelines.md; never blocks
+│   └── settings.json                  # Project permissions (git push asks, force push denied — docs/development/git-workflow.md §4), the agent-guard and UI reminder hooks, /code-review human-only
 │
 ├── meta/
 │   ├── adr/                           # The template/harness's own ADRs (managed separately from the project's ADRs — no editing or renumbering needed)
@@ -111,7 +113,7 @@ Template's Own Layer        → meta/adr/ (outside the project's own decision-ma
     │   ├── requirements.md
     │   ├── use-cases.md               # ★ Most critical: final human review checkpoint
     │   ├── acceptance-criteria.md
-    │   ├── ui-guidelines.md           # UI design spec and component guidelines
+    │   ├── ui-guidelines.md           # Project UI spec: design system (reference screens, tokens, patterns, shared components) + product words
     │   ├── org-permission-philosophy.md  # Business-side philosophy behind roles/permissions
     │   ├── user-guide.md              # End-user facing feature / usage documentation
     │   ├── uat-scenarios.md           # UAT scenarios (optional, non-blocking — outside Gates 0-4)
