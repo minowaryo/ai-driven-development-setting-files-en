@@ -33,6 +33,7 @@ candidates for the AI / human · **LLM** judgment only · **HUMAN** decision onl
 | Frontend | `<Link>` for internal links; `rel` with `target="_blank"` (`15-frontend.md`) | CHECK / FIND | grep | No | B28 |
 | Frontend | No `document.querySelector`; `<style scoped>` (`15-frontend.md`) | CHECK | grep | No | B28 |
 | Frontend | Build after frontend edits (`15-frontend.md`) | DO | `npm run build` when `resources/js|css` changed | No | B13 |
+| Frontend | One look and UX across screens: reference screens, tokens, shared components (`16-ui-design.md`, `ui-guidelines.md` Design System) | LLM | Path-scoped rule + `ui-design-reminder.sh` prompt hook (both only point the AI at the rule) | Prompt-level | — |
 | Security | No secrets / `.env` in the diff (`40-security.md`) | CHECK | regex over the diff + staged file names | No | B12 |
 | Security | `docs/credentials/` ignored (`40-security.md`) | CHECK | `.gitignore` | Yes | — |
 | Security | No PII in logs (`40-security.md`) | FIND | grep `Log::` lines with email / name / phone | No | B24 |
